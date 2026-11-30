@@ -68,7 +68,7 @@ NEWK = {}
 for b in bank:
     m = re.search(r'READ2_MAQAYIS_ENTRY (\d+)', b['links_v2_changes'])
     if m: NEWK[int(m.group(1))] = b['K']
-db = sqlite3.connect(os.path.join(AMLN, 'word_tree', 'maqayis.db'))
+db = sqlite3.connect('file:' + os.path.join(AMLN, 'word_tree', 'maqayis.db') + '?mode=ro', uri=True)
 rows, C = [], collections.Counter()
 for eid, num, disp in db.execute('select id, entry_num, root_display from entries where is_lexical_entry=1 order by id'):
     ks = sorted(ent2K.get(eid, ()))

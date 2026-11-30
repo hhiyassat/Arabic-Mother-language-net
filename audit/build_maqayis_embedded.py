@@ -56,7 +56,7 @@ def known(k, table):
 def scan():
     table = R._maqayis()
     out = {}
-    con = sqlite3.connect(DB)
+    con = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
     for eid, disp, body in con.execute("select id, root_display, body_text from entries order by id"):
         bb, hk = HAR.sub("", body), K(disp)
 
@@ -80,7 +80,7 @@ MANUAL = [("قرء", "قري", "وإذا همز هذا الباب كان هو و
 
 
 def manual(out):
-    con = sqlite3.connect(DB)
+    con = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
     for k, host, phrase, how in MANUAL:
         eid, body = con.execute("select id, body_text from entries where root_display=?", (host,)).fetchone()
         bb = HAR.sub("", body)
@@ -109,7 +109,7 @@ def same_entry(out):
     """ابن فارس يذكر المهموز اللام في مادّة المعتلّ أو المادّة المجاورة بنصّه: «وأمّا المهموز …»، «وإذا همز …» (درأ في درى،
     فتأ في فتى، نسأ في نسي). يُقبل إذا تلت العبارةَ كلمةٌ بحرفي الجذر الأوّلين ثم همزة في 160 حرفاً."""
     table = R._maqayis()
-    con = sqlite3.connect(DB)
+    con = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
     ents = [(eid, disp, HAR.sub("", body)) for eid, disp, body in con.execute("select id, root_display, body_text from entries order by id")]
     for k in sorted(targets()):
         if len(k) != 3 or k[2] != "ء" or k in out or known(k, table):

@@ -60,7 +60,7 @@ def _embedded_text(eid: int, offset: int, n: int = 400) -> str:
     if not os.path.exists(MAQAYIS_DB):
         return ""
     import sqlite3
-    row = sqlite3.connect(MAQAYIS_DB).execute("select body_text from entries where id=?", (eid,)).fetchone()
+    row = sqlite3.connect("file:" + MAQAYIS_DB + "?mode=ro", uri=True).execute("select body_text from entries where id=?", (eid,)).fetchone()
     if not row:
         return ""
     body, seen = row[0], 0

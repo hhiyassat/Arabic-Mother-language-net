@@ -230,7 +230,7 @@ def _build_lexical_identity(resolved_root: Optional[str], store: _DataStore) -> 
 
     conn = None
     try:
-        conn = sqlite3.connect(store._db_path)
+        conn = sqlite3.connect("file:" + str(store._db_path) + "?mode=ro", uri=True)
         row = conn.execute(
             "SELECT id, body_text, axes_count FROM entries WHERE root_display = ?",
             (resolved_root,)

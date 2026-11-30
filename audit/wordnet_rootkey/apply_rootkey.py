@@ -52,7 +52,7 @@ for l in open(m02, encoding='utf-8'):
     r = json.loads(l)
     for ev in r['sources'].get('ibn_faris', {}).get('evidence', []):
         if r['record_id'] in rec2K: ent2K[ev['source_entry_id']] |= rec2K[r['record_id']]
-db = sqlite3.connect(os.path.join(AMLN, 'word_tree', 'maqayis.db'))
+db = sqlite3.connect('file:' + os.path.join(AMLN, 'word_tree', 'maqayis.db') + '?mode=ro', uri=True)
 disp2K = collections.defaultdict(set)
 for eid, disp in db.execute('select id, root_display from entries where is_lexical_entry=1'):
     if ent2K.get(eid): disp2K[disp] |= ent2K[eid]

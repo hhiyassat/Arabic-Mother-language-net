@@ -102,7 +102,7 @@ class MaqayisIndex:
 def load_maqayis_index(db_path: str) -> MaqayisIndex:
     idx = MaqayisIndex()
     # **يُغلق في كلّ مسار** — ومنها الاستثناءُ أثناء الاستعلام.
-    with closing(sqlite3.connect(db_path)) as conn:
+    with closing(sqlite3.connect("file:" + str(db_path) + "?mode=ro", uri=True)) as conn:
         rows = conn.execute(
             "SELECT root_display FROM entries WHERE root_display IS NOT NULL"
         ).fetchall()
